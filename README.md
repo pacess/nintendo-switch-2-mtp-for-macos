@@ -1,37 +1,38 @@
-# How it works
+# Nintendo Switch 2 Album Downloader for macOS
+
+## How it works
 
 macOS has no native MTP driver, so the script delegates all USB/MTP communication to libmtp (a well-maintained C library) that you install once via Homebrew. 
 The Python code wraps its CLI tools with subprocess.
 
 One-time setup
 
-## 1. Install libmtp
+### 1. Install libmtp
 brew install libmtp
 
-## 2. On your Nintendo Switch 2:
+### 2. On your Nintendo Switch 2:
 Album  →  press (+) or options  →  USB Connection  →  MTP
 (or: System Settings → Data Management → Copy to PC via USB Connection)
 
-# 3. Plug in a USB-C cable
+### 3. Plug in a USB-C cable
 Running the script
 
-# Default: saves to ~/Downloads/Nintendo-Switch-2/
+#### Default: saves to ~/Downloads/Nintendo-Switch-2/
 python3 ns2_transfer.py
 
-# Custom destination
+#### Custom destination
 python3 ns2_transfer.py ~/Desktop/SwitchAlbum
 
-# Preview what would be downloaded (no actual transfer)
+#### Preview what would be downloaded (no actual transfer)
 python3 ns2_transfer.py --dry-run
 
-# Re-download everything (don't skip existing files)
+#### Re-download everything (don't skip existing files)
 python3 ns2_transfer.py --no-skip
 
-# Verbose mode + saves raw mtp-* output to disk for debugging
+#### Verbose mode + saves raw mtp-* output to disk for debugging
 python3 ns2_transfer.py --debug
 
-What it does
-
+## What it does
 ┌──────────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │       Step       │                                                            Detail                                                            │
 ├──────────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
